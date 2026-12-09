@@ -1,4 +1,4 @@
-package bcu.cmp5332.librarysystem.model;
+package bcu.sundaniel05.librarysystem.model;
 
 import java.time.LocalDate;
 

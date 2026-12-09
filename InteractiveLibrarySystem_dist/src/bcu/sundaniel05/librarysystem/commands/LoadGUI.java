@@ -1,8 +1,8 @@
-package bcu.cmp5332.librarysystem.commands;
+package bcu.sundaniel05.librarysystem.commands;
 
-import bcu.cmp5332.librarysystem.gui.MainWindow;
-import bcu.cmp5332.librarysystem.model.Library;
-import bcu.cmp5332.librarysystem.main.LibraryException;
+import bcu.sundaniel05.librarysystem.gui.MainWindow;
+import bcu.sundaniel05.librarysystem.model.Library;
+import bcu.sundaniel05.librarysystem.main.LibraryException;
 import java.time.LocalDate;
 
 public class LoadGUI implements Command {

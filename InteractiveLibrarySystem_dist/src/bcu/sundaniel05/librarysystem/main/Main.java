@@ -1,8 +1,8 @@
-package bcu.cmp5332.librarysystem.main;
+package bcu.sundaniel05.librarysystem.main;
 
-import bcu.cmp5332.librarysystem.data.LibraryData;
-import bcu.cmp5332.librarysystem.commands.Command;
-import bcu.cmp5332.librarysystem.model.Library;
+import bcu.sundaniel05.librarysystem.data.LibraryData;
+import bcu.sundaniel05.librarysystem.commands.Command;
+import bcu.sundaniel05.librarysystem.model.Library;
 
 import java.io.*;
 import java.time.LocalDate;
