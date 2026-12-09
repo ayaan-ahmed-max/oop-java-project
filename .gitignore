@@ -1,0 +1,13 @@
+# Eclipse build output and workspace files
+bin/
+.metadata/
+*.class
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Microsoft Office lock files
+~$*
