@@ -15,8 +15,10 @@ public class Patron {
     // TODO: implement constructor here
     
     public void borrowBook(Book book, LocalDate dueDate) throws LibraryException {
-        // TODO: implementation here
+        borrowBook(book, LocalDate.now(), dueDate);
     }
+
+    
 
     public void renewBook(Book book, LocalDate dueDate) throws LibraryException {
         // TODO: implementation here
