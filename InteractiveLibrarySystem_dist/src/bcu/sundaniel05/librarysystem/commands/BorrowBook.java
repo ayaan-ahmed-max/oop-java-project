@@ -32,14 +32,23 @@ public class BorrowBook implements Command {
      *
      * @param library     the library holding the book and the patron
      * @param currentDate today's date, used as the loan's start date
-     * @throws LibraryException if the book or patron doesn't exist, or the
-     *                          book is already on loan
+     * @throws LibraryException if the book or patron doesn't exist, the book
+     *                          is already on loan, or the patron has reached
+     *                          the borrowing limit
      */
     @Override
     public void execute(Library library, LocalDate currentDate) throws LibraryException {
         // 1. Find both objects. An unknown ID throws and stops here.
         Patron patron = library.getPatronByID(patronId);
         Book book = library.getBookByID(bookId);
+
+        // 7.3: refuse if the patron already has the maximum number of books.
+        // It's checked here, not in Patron, so loading saved loans is never blocked.
+        int limit = library.getMaxBooksPerPatron();
+        if (patron.getBooks().size() >= limit) {
+            throw new LibraryException("Patron #" + patronId + " already has the maximum of "
+                    + limit + " books on loan.");
+        }
 
         // 2. Due date = today + loan period (7 days, set in Library).
         LocalDate dueDate = currentDate.plusDays(library.getLoanPeriod());
