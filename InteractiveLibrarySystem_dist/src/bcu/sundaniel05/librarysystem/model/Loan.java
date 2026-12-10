@@ -73,5 +73,41 @@ public class Loan {
    public void setDueDate(LocalDate dueDate) {
     this.dueDate = dueDate;
    }
+
+    /**
+     * Get the loan's book object.
+     *
+     * @return the loan's book
+     */
+    public Book getBook() {
+        return book;
+    }
+
+    /**
+     * Set the loan's book object.
+     *
+     * @param book the Book object that will be set as the loan's book
+     */
+    public void setBook(Book book) {
+        this.book = book;
+    }
+
+    /**
+     * Get the loan's start date.
+     *
+     * @return the loan's start date as LocalDate
+     */
+    public LocalDate getStartDate() {
+        return startDate;
+    }
+
+    /**
+     * Set the loan's start date.
+     *
+     * @param startDate the LocalDate value that will be set as the loan's start date
+     */
+    public void setStartDate(LocalDate startDate) {
+        this.startDate = startDate;
+    }
 }
  
