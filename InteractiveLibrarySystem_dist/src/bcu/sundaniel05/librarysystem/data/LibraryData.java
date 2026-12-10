@@ -13,12 +13,10 @@ public class LibraryData {
     
     // runs only once when the object gets loaded to memory
     static {
+        // Order matters: loans refer to books and patrons, so those load first.
         dataManagers.add(new BookDataManager());
-        
-        /* Uncomment the two lines below when the implementation of their 
-        loadData() and storeData() methods is complete */
-        // dataManagers.add(new PatronDataManager());
-        // dataManagers.add(new LoanDataManager());
+        dataManagers.add(new PatronDataManager());
+        dataManagers.add(new LoanDataManager());
     }
     
     public static Library load() throws LibraryException, IOException {
