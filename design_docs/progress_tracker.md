@@ -2,7 +2,7 @@
 
 Tracks each feature against the assessment checklist. The design and the rules live in `CMP5332_Group_Plan.md`; this file only tracks what is done and what is left. Tick a box only once the step is actually finished: the pull request is merged and the feature passes its tests in plan section 8.
 
-**Last updated:** Wed 9 Dec 2026
+**Last updated:** Wed 16 Dec 2026
 
 **Key dates**
 - **Sun 13 Dec:** 40% band complete
@@ -15,11 +15,11 @@ An 80% feature isn't marked unless every feature below it is complete, so a late
 
 ## 1. Blockers (everything else waits on these)
 
-- [ ] Repo created, skeleton committed, package renamed, both collaborators added (Ayaan)
+- [x] Repo created, skeleton committed, package renamed, both collaborators added (Ayaan)
 - [ ] Everyone has imported the project into Eclipse and run the `*` commands
 - [ ] Everyone has posted their free days for 10 to 19 Dec
-- [ ] Patron core merged (Haarisah, Thu 10 Dec)
-- [ ] `Loan` class merged (Ayaan, Thu 10 Dec)
+- [x] Patron core merged (Haarisah, Thu 10 Dec)
+- [x] `Loan` class merged (Ayaan, Thu 10 Dec)
 - [ ] Official submission deadline and method found on Moodle (plan Open question 1)
 
 ---
@@ -32,14 +32,14 @@ Status: `todo`, `in progress`, `in review`, `merged`. "PR" is the pull request n
 
 | Feature | Implemented by | Reviewed by | Status | PR |
 |---|---|---|---|---|
-| 4.1 Add patron | Haarisah | Husray | todo | |
+| 4.1 Add patron | Haarisah | Husray | in progress | #6 (Patron core) |
 | 4.2 Show book | Husray | Ayaan | todo | |
 | 4.3 Show patron | Haarisah | Husray | todo | |
-| 4.4 List patrons | Ayaan | Haarisah | todo | |
-| 4.5 Borrow | Ayaan | Haarisah | todo | |
+| 4.4 List patrons | Ayaan | Haarisah | merged | #7 |
+| 4.5 Borrow | Ayaan | Haarisah | merged | #1 (Loan), #5 |
 | 4.6 Return | Haarisah | Husray | todo | |
 | 4.7 Renew | Husray | Ayaan | todo | |
-| 4.8 Save and load | Ayaan | Haarisah | todo | |
+| 4.8 Save and load | Ayaan | Haarisah | merged | #8 |
 
 ### 50% band (due Tue 15 Dec)
 
@@ -65,7 +65,7 @@ Status: `todo`, `in progress`, `in review`, `merged`. "PR" is the pull request n
 |---|---|---|---|---|
 | 7.1 Soft delete books | Husray | Ayaan | todo | |
 | 7.2 Soft delete patrons | Haarisah | Husray | todo | |
-| 7.3 Borrow limit | Ayaan | Haarisah | todo | |
+| 7.3 Borrow limit | Ayaan | Haarisah | in progress | |
 | 7.4 GUI: delete books and patrons | Ayaan | Haarisah | todo | |
 | 7.5 Javadoc for the delete methods | Haarisah | Husray | todo | |
 
