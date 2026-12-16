@@ -55,23 +55,53 @@ public class Book {
         return "Book #" + id + " - " + title;
     }
 
+    /**
+     * Get detailed info for the book.
+     *
+     * The details include the book's ID, title, author, publication year and
+     * status. If the book is on loan, they also include the patron's ID, name
+     * and phone number, together with the loan's due date.
+     *
+     * @return detailed information about the book as String
+     */
     public String getDetailsLong() {
-        // TODO: implementation here
-        return null;
+        String details = "Book #" + id
+                + "\nTitle: " + title
+                + "\nAuthor: " + author
+                + "\nPublication year: " + publicationYear
+                + "\nStatus: " + getStatus();
+
+        if (isOnLoan()) {
+            Patron patron = loan.getPatron();
+            details += "\nBorrowed by: Patron #" + patron.getId()
+                    + "\nName: " + patron.getName()
+                    + "\nPhone: " + patron.getPhone()
+                    + "\nDue date: " + getDueDate();
+        }
+
+        return details;
     }
     
     public boolean isOnLoan() {
         return (loan != null);
     }
     
+    /**
+     * Get the book status.
+     *
+     * @return "On loan" if the book is on loan, or "Available" otherwise
+     */
     public String getStatus() {
-        // TODO: implementation here
-        return null;
+        return isOnLoan() ? "On loan" : "Available";
     }
 
+    /**
+     * Get the due date of a book that is on loan.
+     *
+     * @return the loan's due date if the book is on loan, or null otherwise
+     */
     public LocalDate getDueDate() {
-        // TODO: implementation here
-        return null;
+        return isOnLoan() ? loan.getDueDate() : null;
     }
     
     public void setDueDate(LocalDate dueDate) throws LibraryException {

@@ -7,6 +7,7 @@ import bcu.sundaniel05.librarysystem.commands.BorrowBook;
 import bcu.sundaniel05.librarysystem.commands.ListPatrons;
 import bcu.sundaniel05.librarysystem.commands.Command;
 import bcu.sundaniel05.librarysystem.commands.Help;
+import bcu.sundaniel05.librarysystem.commands.ShowBook;
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
@@ -46,7 +47,7 @@ public class CommandParser {
                 int id = Integer.parseInt(parts[1]);
 
                 if (cmd.equals("showbook")) {
-                    
+                    return new ShowBook(id);
                 } else if (cmd.equals("showpatron")) {
                     
                 }
