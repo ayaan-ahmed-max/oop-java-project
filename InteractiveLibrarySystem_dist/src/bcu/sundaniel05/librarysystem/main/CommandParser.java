@@ -3,6 +3,7 @@ package bcu.sundaniel05.librarysystem.main;
 import bcu.sundaniel05.librarysystem.commands.LoadGUI;
 import bcu.sundaniel05.librarysystem.commands.ListBooks;
 import bcu.sundaniel05.librarysystem.commands.AddBook;
+import bcu.sundaniel05.librarysystem.commands.BorrowBook;
 import bcu.sundaniel05.librarysystem.commands.Command;
 import bcu.sundaniel05.librarysystem.commands.Help;
 import java.io.BufferedReader;
@@ -49,11 +50,16 @@ public class CommandParser {
                     
                 }
             } else if (parts.length == 3) {
+                // "borrow 1 15" is split into ["borrow", "1", "15"]:
+                // parts[1] is the patron ID and parts[2] is the book ID.
+                // parseInt turns the text "1" into the number 1; if it isn't a
+                // number, it throws and we end up at "Invalid command." below.
                 int patronID = Integer.parseInt(parts[1]);
                 int bookID = Integer.parseInt(parts[2]);
 
                 if (cmd.equals("borrow")) {
-                    
+                    // "borrow 1 15" -> patron #1 borrows book #15
+                    return new BorrowBook(patronID, bookID);
                 } else if (cmd.equals("renew")) {
                     
                 } else if (cmd.equals("return")) {
