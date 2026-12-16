@@ -4,6 +4,7 @@ import bcu.sundaniel05.librarysystem.commands.LoadGUI;
 import bcu.sundaniel05.librarysystem.commands.ListBooks;
 import bcu.sundaniel05.librarysystem.commands.AddBook;
 import bcu.sundaniel05.librarysystem.commands.BorrowBook;
+import bcu.sundaniel05.librarysystem.commands.ListPatrons;
 import bcu.sundaniel05.librarysystem.commands.Command;
 import bcu.sundaniel05.librarysystem.commands.Help;
 import java.io.BufferedReader;
@@ -37,7 +38,7 @@ public class CommandParser {
                 if (line.equals("listbooks")) {
                     return new ListBooks();
                 } else if (line.equals("listpatrons")) {
-                     
+                    return new ListPatrons();
                 } else if (line.equals("help")) {
                     return new Help();
                 }
