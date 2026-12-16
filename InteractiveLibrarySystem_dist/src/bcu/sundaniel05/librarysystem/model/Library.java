@@ -4,13 +4,23 @@ import bcu.sundaniel05.librarysystem.main.LibraryException;
 import java.util.*;
 
 public class Library {
-    
+
     private final int loanPeriod = 7;
     private final Map<Integer, Patron> patrons = new TreeMap<>();
     private final Map<Integer, Book> books = new TreeMap<>();
 
     public int getLoanPeriod() {
         return loanPeriod;
+    }
+
+    /**
+     * Get a list of all patrons (members) of the library.
+     *
+     * @return an unmodifiable List of all patrons in the library
+     */
+    public List<Patron> getPatrons() {
+        List<Patron> out = new ArrayList<>(patrons.values());
+        return Collections.unmodifiableList(out);
     }
 
     public List<Book> getBooks() {
@@ -25,9 +35,24 @@ public class Library {
         return books.get(id);
     }
 
+    /**
+     * Get a patron (member) of the library based on their id.
+     *
+     * The function looks in the collection of all the patrons
+     * and returns the patron that its id matches the given one.
+     * If a patron with that id does not exist, the function
+     * throws a LibraryException with a message indicating
+     * that there is no patron with that id.
+     *
+     * @param id the id of the patron to be found
+     * @return the Patron with id matching the one given as argument to the function
+     * @throws LibraryException if a patron with that id does not exist in the library
+     */
     public Patron getPatronByID(int id) throws LibraryException {
-        // TODO: implementation here
-        return null;
+        if (!patrons.containsKey(id)) {
+            throw new LibraryException("There is no such patron with that ID.");
+        }
+        return patrons.get(id);
     }
 
     public void addBook(Book book) {
@@ -37,8 +62,22 @@ public class Library {
         books.put(book.getId(), book);
     }
 
+    /**
+     * Add a patron to the library.
+     *
+     * The function adds a patron to the collection of all patrons
+     * of the library. If a patron with that id already exists
+     * in the library, the function throws an IllegalArgumentException
+     * with a message indicating that there is already a patron
+     * with that id in the library.
+     *
+     * @param patron the Patron to be added to the library
+     * @throws IllegalArgumentException if a patron with that id already exists
+     */
     public void addPatron(Patron patron) {
-        // TODO: implementation here
+        if (patrons.containsKey(patron.getId())) {
+            throw new IllegalArgumentException("Duplicate patron ID.");
+        }
+        patrons.put(patron.getId(), patron);
     }
 }
- 
